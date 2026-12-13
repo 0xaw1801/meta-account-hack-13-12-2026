@@ -53,8 +53,8 @@ a{color:var(--accent)}
   <div class="wrap">
     <span class="tag">Security incident writeup</span>
     <h1>Meta Account Hack</h1>
-    <p class="lead">An attacker quietly added a phone number I didn&rsquo;t recognise to my Meta recovery settings. Here&rsquo;s exactly what happened, how the attack works, and what actually stopped it, so you can act fast if it happens&nbsp;to&nbsp;you.</p>
-    <div class="meta-row">By <strong style="color:var(--muted)">0xaw1801</strong> &middot; 13/12/2026 &middot; Written for anyone with a Facebook, Instagram or Meta account</div>
+    <p class="lead">An attacker quietly added a phone number I didn&rsquo;t recognise to my Meta recovery settings. Here&rsquo;s what happened, how the attack works, and what actually stopped it, so you can act fast if it happens&nbsp;to&nbsp;you.</p>
+    <div class="meta-row">By <strong style="color:var(--muted)">0xaw1801</strong> &middot; 13 December 2026 &middot; Written for anyone with a Facebook, Instagram or Meta account</div>
   </div>
 </header>
 
@@ -77,8 +77,8 @@ strong{color:var(--ink)}
   <div class="wrap">
     <h2>The 30-second version</h2>
     <p class="sub">Read this even if you read nothing else</p>
-    <p>Someone got far enough into my Meta account to <strong>add their own phone number to my recovery options</strong>. They didn&rsquo;t need my password screen to do it, and I never got an email telling me a new number had been added. Meta locked the account for &ldquo;suspicious activity,&rdquo; which is the only reason I found out.</p>
-    <p>The number they added would have let them <strong>reset the account into their control</strong>. What stopped them was two things: my two-factor authentication (2FA) held at the login step, and I reached the recovery screen before they did and wiped their number by recovering with my own.</p>
+    <p>Someone got far enough into my Meta account to <strong>add their own phone number to my recovery options</strong>. I never got an email telling me a new number had been added; Meta locking the account for &ldquo;suspicious activity&rdquo; is the only reason I found out.</p>
+    <p>The number they added was a route to reset the account. What kept them out was <strong>two-factor authentication (2FA)</strong> at the login step. And the moment I saw the unknown number, I reset my password and it vanished, though whether I beat the attacker to it or Meta&rsquo;s systems removed it, I can&rsquo;t say for certain.</p>
     <div class="callout danger">
       <h4>The one thing to remember</h4>
       <p>If Meta ever tells you it locked your account, or you spot a phone number or email you don&rsquo;t recognise in your settings, treat it as an active break-in and move within minutes. Speed is the defence, not your password.</p>
@@ -112,11 +112,6 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
         <p>My recovery screen suddenly listed two phone numbers: mine, and a second one ending in the same country code that wasn&rsquo;t mine. That second number was the attacker&rsquo;s way back in.</p>
       </div>
       <div class="ev bad">
-        <h4>&ldquo;Someone used your password to try to log in&rdquo;</h4>
-        <p>Meta emailed to say someone had tried to sign in from a device I don&rsquo;t use, within the last 24 hours, and that it had blocked that sign-in.</p>
-      </div>
-      <p style="margin:-6px 0 20px;color:var(--faint);font-size:14px;font-style:italic">You may receive one or both of these alerts. In my case, only the account-lock email arrived, not the login-attempt one.</p>
-      <div class="ev bad">
         <h4>The accounts got locked &ldquo;for your protection&rdquo;</h4>
         <p>Multiple linked Meta accounts were suspended at once. Notifications piled up: Instagram and Meta both flagged suspicious activity and froze things.</p>
       </div>
@@ -148,12 +143,8 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
     </div>
 
     <div class="callout warn">
-      <h4>The alert told me almost nothing</h4>
-      <p>Notice what the &ldquo;someone tried to log in&rdquo; email <em>doesn&rsquo;t</em> say: it names no device and no location for the attempt. That blank isn&rsquo;t reassuring, it&rsquo;s the point. Attackers routinely hide or spoof where they are connecting from, and a VPN alone changes the apparent location, so the alert can&rsquo;t show you a recognisable device even when something real is happening. The lesson: trust the fact that an alert fired, not the absence of detail inside it, and never read a clean-looking login history as proof that nothing happened.</p>
-    </div>
-    <div class="callout warn">
-      <h4>The detail that bothers me</h4>
-      <p>I never received an email saying a new number had been added. Normally Meta alerts you the moment contact info changes. No alert is consistent with a change made <em>through a recovery or support path</em> rather than from inside Settings, and it&rsquo;s exactly how these takeovers buy time.</p>
+      <h4>What the alerts didn&rsquo;t tell me</h4>
+      <p>Two things stood out. First, I never got an email when the new number was added, even though Meta normally alerts you the moment contact info changes; no alert is consistent with a change made through a recovery or support path rather than from inside Settings, which is exactly how these takeovers buy time. Second, Meta&rsquo;s login alerts don&rsquo;t name the device or location behind an attempt, and attackers routinely spoof where they connect from, so a clean-looking login history proves nothing. Trust the fact that an alert fired, not the absence of detail in it.</p>
     </div>
   </div>
 </section>
@@ -177,7 +168,7 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
     <div class="vec">
       <div class="num">Vector 01</div>
       <h3>Tricking Meta&rsquo;s AI support bot</h3>
-      <p>In 2026, security researchers showed that Meta&rsquo;s AI support assistant could be manipulated with a simple text prompt into changing the recovery details on an account that wasn&rsquo;t the attacker&rsquo;s. They&rsquo;d fake their location with a VPN to match the victim, start a password reset, open the AI support chat, and ask it to link a new contact. It reportedly worked <strong>even on accounts with 2FA turned on</strong>, because it went around the login screen entirely. Reporting (404 Media, TechCrunch) put the number of compromised Instagram accounts around 20,000 before Meta patched it.</p>
+      <p>In 2026, security researchers showed that Meta&rsquo;s AI support assistant could be manipulated into changing the recovery details on an account that wasn&rsquo;t the attacker&rsquo;s, by impersonating the account holder to the assistant rather than ever passing the login screen. It reportedly worked <strong>even on accounts with 2FA turned on</strong>. Reporting at the time put the number of compromised Instagram accounts in the tens of thousands before Meta patched it.</p>
       <span class="pill fit">Fits: no login needed, foreign number</span>
       <span class="pill nofit">Doesn&rsquo;t fully fit: public version added an email, not a number</span>
     </div>
@@ -185,14 +176,14 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
     <div class="vec">
       <div class="num">Vector 02</div>
       <h3>Hijacking the recovery flow itself</h3>
-      <p>The recovery screen is built for people who&rsquo;ve lost access, so it&rsquo;s deliberately forgiving: it will overwrite your login and contact info once someone passes it. If an attacker reaches that screen with a contact they control already listed, they can make themselves the new owner. This is the screen that nearly cost me the account, and the reason <strong>getting there first mattered</strong>.</p>
+      <p>The recovery screen is built for people who&rsquo;ve lost access, so it&rsquo;s deliberately forgiving: it will overwrite your login and contact info once someone passes it. If an attacker reaches that screen with a contact they control already listed, they can make themselves the new owner. This is the screen that made <strong>getting there first matter</strong>, though, as above, 2FA was still a barrier to an actual login.</p>
       <span class="pill fit">Fits: recovery can overwrite contact info</span>
     </div>
 
     <div class="vec">
       <div class="num">Vector 03</div>
       <h3>Stolen session cookies</h3>
-      <p>When you log in, the site hands your browser a session cookie, a wristband that says &ldquo;already signed in, let them through.&rdquo; If malware or a malicious browser extension copies that cookie, an attacker loads it into their own browser and the site treats them as you. <strong>No password, no 2FA prompt, and often no new-login alert</strong>, because to the site it&rsquo;s the same session. Logging out of all sessions and changing your password kills every stolen cookie.</p>
+      <p>When you log in, the site hands your browser a session cookie, a wristband that says &ldquo;already signed in, let them through.&rdquo; If malware or a malicious browser extension copies that cookie, an attacker loads it into their own browser and the site treats them as you. <strong>No password, no 2FA prompt, and often no new-login alert</strong>, because to the site it&rsquo;s the same session. On Meta, logging out of all sessions and changing your password ends any stolen session.</p>
       <span class="pill fit">Fits: explains the missing notification</span>
       <span class="pill nofit">Less likely if you only use a locked-down phone</span>
     </div>
@@ -275,10 +266,6 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
       <div class="step"><h4>Pull the logs as evidence</h4><p>Screenshot &ldquo;Recent emails from Meta&rdquo; and request a Download Your Information export before anything rolls off. This is your timeline.</p></div>
       <div class="step"><h4>Warn your contacts</h4><p>Hijacked accounts get used fast for scam posts and DMs. Post a short note that you were compromised, especially if people trust your account.</p></div>
     </div>
-    <div class="callout danger">
-      <h4>Watch for the second scam</h4>
-      <p>The hour after a hack is when the <em>next</em> attack arrives, dressed up as help. The pattern is always the same: a &ldquo;Facebook support&rdquo; number near the top of a search result, a DM from someone who can &ldquo;restore&rdquo; your account, a request to install AnyDesk or TeamViewer so they can &ldquo;fix&rdquo; it, or a friendly prompt to read out the code that just landed on your phone. Every piece of that is the follow-up con. Real Meta support doesn&rsquo;t cold-call you, never needs remote control of your device, and never asks for a login code. Someone offering to recover your account <em>is</em> the tell.</p>
-    </div>
   </div>
 </section>
 
@@ -296,7 +283,7 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
     <ul class="harden">
       <li class="key"><b>Get a hardware security key, and buy two.</b><br><span>A YubiKey (5 Series with NFC works with an iPhone) is phishing-resistant: it only authenticates on the real facebook.com / instagram.com, so a fake page captures nothing usable and there&rsquo;s no code to trick out of you. Register a primary and a backup, stored separately, so a lost key can&rsquo;t lock you out. Add it in Accounts Center &rarr; Password and security &rarr; Two-factor authentication &rarr; Security key.</span></li>
       <li><b>Use passkeys or an authenticator app, not SMS.</b><br><span>Meta passkeys now work across Facebook, Messenger and Instagram. SMS 2FA is only as safe as your phone number, and numbers get SIM-swapped.</span></li>
-      <li><b>Lock down the recovery path.</b><br><span>Review what phone numbers and emails can recover your account. Consider removing your phone number as a recovery route, since it&rsquo;s a weaker path that can undercut a strong key. (Only do this once you have two security keys set up.)</span></li>
+      <li><b>Lock down the recovery path.</b><br><span>Review what phone numbers and emails can recover your account. Consider removing your phone number as a recovery route, since it&rsquo;s a weaker path that can undercut a strong key. (Only once you have two security keys set up, and note Meta may keep a number that&rsquo;s used for 2FA.)</span></li>
       <li><b>Turn on login alerts and check sessions.</b><br><span>Get notified about logins from new devices, and periodically review &ldquo;Where you&rsquo;re logged in.&rdquo;</span></li>
       <li><b>Protect the devices.</b><br><span>On a computer, session-stealing malware usually comes from cracked apps and shady browser extensions, so audit your extensions. On iPhone, check Settings &rarr; General &rarr; VPN &amp; Device Management for config profiles you didn&rsquo;t install, review Safari extensions, and keep iOS updated.</span></li>
       <li><b>Don&rsquo;t reuse passwords.</b><br><span>A unique password per site means one breach doesn&rsquo;t cascade. Use a password manager.</span></li>
@@ -328,7 +315,7 @@ figcaption{color:var(--faint);font-size:13px;margin-top:10px;line-height:1.5}
 <footer class="foot">
   <div class="wrap">
     <p>This is a personal account of one security incident, written to help others. It isn&rsquo;t official Meta guidance, legal advice, or a step-by-step attack guide. Details like exploit specifics change over time, so verify current recovery steps at facebook.com/hacked and instagram.com/hacked.</p>
-    <p>Sources referenced: 404 Media and TechCrunch reporting on the Meta AI support-assistant exploit (2026); Meta Account Center help pages; firsthand screenshots and recovery experience.</p>
+    <p>Sources referenced: contemporaneous news reporting on the Meta AI support-assistant exploit (2026); Meta Account Center help pages; firsthand screenshots and recovery experience.</p>
   </div>
 </footer>
 
